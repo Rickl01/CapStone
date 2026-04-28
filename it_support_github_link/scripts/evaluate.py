@@ -1,7 +1,15 @@
 from __future__ import annotations
 
+import os
+import sys
 import statistics
 import time
+
+# Add the project root to Python path
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from src.core.orchestrator import SupportOrchestrator
 
@@ -44,6 +52,7 @@ def main() -> None:
 
         if state.get("intent") == case["expected_intent"]:
             correct += 1
+
         if state.get("escalation_needed"):
             escalations += 1
 
